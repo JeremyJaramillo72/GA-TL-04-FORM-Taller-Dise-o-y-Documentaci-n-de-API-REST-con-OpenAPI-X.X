@@ -1,0 +1,973 @@
+openapi: 3.0.3
+info:
+  title: API del Servicio de Ofertas y Validación — Bolsa de Empleos UTEQ
+  version: 1.0.0
+  description: |
+    Contrato OpenAPI 3.0.3 del microservicio principal **Servicio de Ofertas y Validación** perteneciente a la plataforma distribuida **Bolsa de Empleos para Graduados UTEQ** (`ISR-701`, SPA 2026-2027).
+
+    Este servicio gestiona el proceso central del negocio expuesto públicamente a través de **Kong API Gateway** (`/api/v1`) sobre `HTTPS / TLS 1.3` (ADR-001, ADR-003 y ADR-005):
+    - **Catálogo público y búsqueda filtrada con paginación (`RF-03`, `RF-10`):** consulta de vacantes internas aprobadas y ofertas importadas de portales externos con trazabilidad de su fuente y enlace original.
+    - **Publicación y gestión de vacantes por empresas colaboradoras (`RF-07`):** registro de nuevas ofertas en estado inicial `PENDIENTE_VALIDACION`, actualización y cierre/baja lógica al cubrir la plaza.
+    - **Validación administrativa institucional (`RF-09`):** registro auditable de aprobaciones o rechazos con motivo obligatorio por parte de la coordinación UTEQ.
+
+    **Seguridad y trazabilidad:** las rutas de mutación requieren autenticación `Bearer JWT` (`RS256`) emitido por el *Servicio de Identidad y Acceso* (`RNF-04`). Todas las respuestas de error emplean el esquema único `ErrorResponse` con marca de tiempo UTC e identificador de correlación `X-Correlation-ID` (`RNF-06`).
+  contact:
+    name: Equipo PFC — Bolsa de Empleos UTEQ
+    email: ljaramilloa@uteq.edu.ec
+    url: https://github.com/JeremyJaramillo72/GA-TL-04-FORM-Taller-Dise-o-y-Documentaci-n-de-API-REST-con-OpenAPI-X.X
+
+servers:
+  - url: https://api.bolsaempleo.uteq.edu.ec
+    description: Pasarela Kong API Gateway — Entorno institucional UTEQ (TLS 1.3)
+  - url: http://localhost:8000
+    description: Entorno local de desarrollo y pruebas en contenedores Docker (PE-U2)
+
+tags:
+  - name: Ofertas
+    description: Consulta paginada del catálogo y gestión del ciclo de vida de ofertas laborales (RF-03, RF-07, RF-10).
+  - name: Revisiones Administrativas
+    description: Dictámenes de aprobación o rechazo emitidos por administradores UTEQ sobre ofertas pendientes (RF-09).
+
+paths:
+  /api/v1/ofertas:
+    get:
+      tags:
+        - Ofertas
+      summary: Listar y filtrar ofertas laborales vigentes con paginación
+      description: |
+        Devuelve una lista paginada de ofertas laborales en estado `APROBADA` y vigentes en fecha límite, permitiendo filtrar por carrera objetivo, modalidad, ubicación y origen (`INTERNA` o `EXTERNA`). Atiende los requisitos **RF-03** y **RF-10** bajo un objetivo de latencia `p95 <= 300 ms` (**RNF-01**). Ruta pública que no requiere token JWT.
+      operationId: listarOfertas
+      security: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          description: Número de página solicitada (inicia en 1).
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            default: 1
+          example: 1
+        - name: size
+          in: query
+          required: false
+          description: Cantidad de registros por página (máximo 50).
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 50
+            default: 10
+          example: 10
+        - name: carrera
+          in: query
+          required: false
+          description: Carrera UTEQ a la que se orienta la vacante.
+          schema:
+            $ref: '#/components/schemas/CarreraObjetivo'
+          example: Ingeniería en Software
+        - name: modalidad
+          in: query
+          required: false
+          description: Modalidad de trabajo de la vacante.
+          schema:
+            $ref: '#/components/schemas/ModalidadTrabajo'
+          example: HIBRIDO
+        - name: ubicacion
+          in: query
+          required: false
+          description: Ciudad o provincia de ejecución laboral.
+          schema:
+            type: string
+            minLength: 2
+            maxLength: 80
+          example: Quevedo
+        - name: origen
+          in: query
+          required: false
+          description: Origen de la oferta (`INTERNA` verificada por UTEQ o `EXTERNA` recolectada por scraping).
+          schema:
+            $ref: '#/components/schemas/OrigenOferta'
+          example: INTERNA
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+      responses:
+        '200':
+          description: Página del catálogo de ofertas recuperada correctamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfertaPaginadaResponse'
+              example:
+                data:
+                  - id: OF-2026-001
+                    nombreEmpresa: Soluciones Agroindustriales del Litoral S.A.
+                    titulo: Desarrollador Backend Python / Microservicios Jr.
+                    carreraObjetivo: Ingeniería en Software
+                    modalidad: HIBRIDO
+                    ubicacion: Quevedo, Los Ríos
+                    salarioMinimo: 850.00
+                    salarioMaximo: 1200.00
+                    moneda: USD
+                    origen: INTERNA
+                    fuenteExterna: null
+                    enlaceOriginal: null
+                    estado: APROBADA
+                    fechaLimitePostulacion: '2027-01-15'
+                    fechaPublicacion: '2026-12-01T14:30:00Z'
+                  - id: OF-2026-002
+                    nombreEmpresa: Banco del Pacífico S.A.
+                    titulo: Ingeniero de Automatización de Pruebas QA
+                    carreraObjetivo: Ingeniería en Software
+                    modalidad: REMOTO
+                    ubicacion: Guayaquil, Guayas
+                    salarioMinimo: 1100.00
+                    salarioMaximo: 1450.00
+                    moneda: USD
+                    origen: EXTERNA
+                    fuenteExterna: Multitrabajo
+                    enlaceOriginal: https://www.multitrabajo.com.ec/empleos/ingeniero-qa-uteq-114029.html
+                    estado: APROBADA
+                    fechaLimitePostulacion: '2027-01-25'
+                    fechaPublicacion: '2026-12-01T15:10:00Z'
+                pagination:
+                  page: 1
+                  size: 10
+                  totalItems: 2
+                  totalPages: 1
+                  hasNext: false
+                  hasPrevious: false
+        '400':
+          $ref: '#/components/responses/BadRequest400'
+        '404':
+          $ref: '#/components/responses/NotFound404'
+        '500':
+          $ref: '#/components/responses/InternalServerError500'
+
+    post:
+      tags:
+        - Ofertas
+      summary: Registrar una nueva oferta laboral por empresa colaboradora
+      description: |
+        Permite a una empresa colaboradora autenticada registrar una nueva vacante laboral (**RF-07**). Toda oferta recién creada ingresa obligatoriamente en estado `PENDIENTE_VALIDACION` y permanece oculta en el catálogo público hasta recibir aprobación administrativa (**RF-09**).
+      operationId: crearOferta
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+      requestBody:
+        required: true
+        description: Datos estructurados de la vacante laboral a registrar.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfertaCreateRequest'
+            example:
+              empresaId: EMP-UTEQ-014
+              nombreEmpresa: Soluciones Agroindustriales del Litoral S.A.
+              titulo: Desarrollador Backend Python / Microservicios Jr.
+              descripcion: Desarrollo y mantenimiento de servicios distribuidos con Python, FastAPI, gRPC y PostgreSQL para trazabilidad logística en Quevedo.
+              requisitos:
+                - Título de Ingeniería en Software o Sistemas registrado en SENESCYT
+                - Manejo de Python 3.10+ y bases de datos relacionales SQL
+                - Conocimientos básicos de contenedores Docker y control de versiones Git
+              carreraObjetivo: Ingeniería en Software
+              modalidad: HIBRIDO
+              tipoJornada: TIEMPO_COMPLETO
+              ubicacion: Quevedo, Los Ríos
+              salarioMinimo: 850.00
+              salarioMaximo: 1200.00
+              moneda: USD
+              vacantesDisponibles: 2
+              fechaLimitePostulacion: '2027-01-15'
+              correoContacto: talento.humano@agroindustrialitoral.ec
+      responses:
+        '201':
+          description: Oferta laboral creada exitosamente en estado `PENDIENTE_VALIDACION`.
+          headers:
+            Location:
+              description: Ruta canónica del recurso recién creado.
+              schema:
+                type: string
+                example: /api/v1/ofertas/OF-2026-001
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfertaResponse'
+              example:
+                id: OF-2026-001
+                empresaId: EMP-UTEQ-014
+                nombreEmpresa: Soluciones Agroindustriales del Litoral S.A.
+                titulo: Desarrollador Backend Python / Microservicios Jr.
+                descripcion: Desarrollo y mantenimiento de servicios distribuidos con Python, FastAPI, gRPC y PostgreSQL para trazabilidad logística en Quevedo.
+                requisitos:
+                  - Título de Ingeniería en Software o Sistemas registrado en SENESCYT
+                  - Manejo de Python 3.10+ y bases de datos relacionales SQL
+                  - Conocimientos básicos de contenedores Docker y control de versiones Git
+                carreraObjetivo: Ingeniería en Software
+                modalidad: HIBRIDO
+                tipoJornada: TIEMPO_COMPLETO
+                ubicacion: Quevedo, Los Ríos
+                salarioMinimo: 850.00
+                salarioMaximo: 1200.00
+                moneda: USD
+                vacantesDisponibles: 2
+                origen: INTERNA
+                fuenteExterna: null
+                enlaceOriginal: null
+                estado: PENDIENTE_VALIDACION
+                motivoRechazo: null
+                fechaLimitePostulacion: '2027-01-15'
+                correoContacto: talento.humano@agroindustrialitoral.ec
+                fechaPublicacion: '2026-12-01T14:30:00Z'
+                fechaActualizacion: '2026-12-01T14:30:00Z'
+        '400':
+          $ref: '#/components/responses/BadRequest400'
+        '401':
+          $ref: '#/components/responses/Unauthorized401'
+        '404':
+          $ref: '#/components/responses/NotFound404'
+        '500':
+          $ref: '#/components/responses/InternalServerError500'
+
+  /api/v1/ofertas/{ofertaId}:
+    get:
+      tags:
+        - Ofertas
+      summary: Consultar el detalle de una oferta laboral por su identificador
+      description: |
+        Recupera la ficha completa de una oferta laboral específica mediante su identificador único `ofertaId` (**RF-03**, **RF-10**). Incluye requisitos detallados, rango salarial, contacto y metadatos de procedencia externa cuando corresponda. Ruta pública sin requerimiento de JWT.
+      operationId: obtenerOfertaPorId
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/OfertaIdParam'
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+      responses:
+        '200':
+          description: Detalle de la oferta laboral encontrado y devuelto con éxito.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfertaResponse'
+              example:
+                id: OF-2026-001
+                empresaId: EMP-UTEQ-014
+                nombreEmpresa: Soluciones Agroindustriales del Litoral S.A.
+                titulo: Desarrollador Backend Python / Microservicios Jr.
+                descripcion: Desarrollo y mantenimiento de servicios distribuidos con Python, FastAPI, gRPC y PostgreSQL para trazabilidad logística en Quevedo.
+                requisitos:
+                  - Título de Ingeniería en Software o Sistemas registrado en SENESCYT
+                  - Manejo de Python 3.10+ y bases de datos relacionales SQL
+                  - Conocimientos básicos de contenedores Docker y control de versiones Git
+                carreraObjetivo: Ingeniería en Software
+                modalidad: HIBRIDO
+                tipoJornada: TIEMPO_COMPLETO
+                ubicacion: Quevedo, Los Ríos
+                salarioMinimo: 850.00
+                salarioMaximo: 1200.00
+                moneda: USD
+                vacantesDisponibles: 2
+                origen: INTERNA
+                fuenteExterna: null
+                enlaceOriginal: null
+                estado: APROBADA
+                motivoRechazo: null
+                fechaLimitePostulacion: '2027-01-15'
+                correoContacto: talento.humano@agroindustrialitoral.ec
+                fechaPublicacion: '2026-12-01T14:30:00Z'
+                fechaActualizacion: '2026-12-01T16:45:00Z'
+        '400':
+          $ref: '#/components/responses/BadRequest400'
+        '404':
+          $ref: '#/components/responses/NotFound404'
+        '500':
+          $ref: '#/components/responses/InternalServerError500'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        Autenticación basada en token **JWT (RS256)** emitido por el *Servicio de Identidad y Acceso* y verificado en el borde por Kong API Gateway (**ADR-005**, **RNF-04**). Contiene los claims `sub`, `email` y `rol` (`GRADUADO`, `EMPRESA`, `ADMIN`).
+
+  parameters:
+    OfertaIdParam:
+      name: ofertaId
+      in: path
+      required: true
+      description: Identificador único de la oferta laboral en formato `OF-AAAA-NNN`.
+      schema:
+        type: string
+        pattern: '^OF-[0-9]{4}-[0-9]{3,5}$'
+      example: OF-2026-001
+
+    CorrelationIdHeader:
+      name: X-Correlation-ID
+      in: header
+      required: false
+      description: Identificador UUID de correlación para trazabilidad distribuida entre el API Gateway y los microservicios (RNF-06).
+      schema:
+        type: string
+        format: uuid
+      example: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+
+  schemas:
+    CarreraObjetivo:
+      type: string
+      description: Carrera de grado de la UTEQ asociada al perfil requerido.
+      enum:
+        - Ingeniería en Software
+        - Ingeniería en Sistemas
+        - Ingeniería Telemática
+        - Ingeniería Industrial
+        - Administración de Empresas
+        - Agroindustria
+
+    ModalidadTrabajo:
+      type: string
+      description: Modalidad de ejecución del puesto laboral.
+      enum:
+        - PRESENCIAL
+        - REMOTO
+        - HIBRIDO
+
+    TipoJornada:
+      type: string
+      description: Régimen horario de contratación.
+      enum:
+        - TIEMPO_COMPLETO
+        - MEDIO_TIEMPO
+        - PASANTIA_PROFESIONAL
+
+    OrigenOferta:
+      type: string
+      description: Procedencia de la oferta dentro de la plataforma (RF-07, RF-10).
+      enum:
+        - INTERNA
+        - EXTERNA
+
+    EstadoOferta:
+      type: string
+      description: Estado dentro del ciclo de vida de validación y vigencia de la vacante.
+      enum:
+        - PENDIENTE_VALIDACION
+        - APROBADA
+        - RECHAZADA
+        - CERRADA
+
+    OfertaCreateRequest:
+      type: object
+      required:
+        - empresaId
+        - nombreEmpresa
+        - titulo
+        - descripcion
+        - requisitos
+        - carreraObjetivo
+        - modalidad
+        - tipoJornada
+        - ubicacion
+        - vacantesDisponibles
+        - fechaLimitePostulacion
+        - correoContacto
+      properties:
+        empresaId:
+          type: string
+          pattern: '^EMP-UTEQ-[0-9]{3,5}$'
+          description: Identificador registrado de la empresa colaboradora.
+          example: EMP-UTEQ-014
+        nombreEmpresa:
+          type: string
+          minLength: 2
+          maxLength: 120
+          example: Soluciones Agroindustriales del Litoral S.A.
+        titulo:
+          type: string
+          minLength: 5
+          maxLength: 140
+          example: Desarrollador Backend Python / Microservicios Jr.
+        descripcion:
+          type: string
+          minLength: 20
+          maxLength: 2000
+          example: Desarrollo y mantenimiento de servicios distribuidos con Python, FastAPI, gRPC y PostgreSQL para trazabilidad logística en Quevedo.
+        requisitos:
+          type: array
+          minItems: 1
+          maxItems: 15
+          items:
+            type: string
+            minLength: 3
+            maxLength: 200
+          example:
+            - Título de Ingeniería en Software o Sistemas registrado en SENESCYT
+            - Manejo de Python 3.10+ y bases de datos relacionales SQL
+        carreraObjetivo:
+          $ref: '#/components/schemas/CarreraObjetivo'
+        modalidad:
+          $ref: '#/components/schemas/ModalidadTrabajo'
+        tipoJornada:
+          $ref: '#/components/schemas/TipoJornada'
+        ubicacion:
+          type: string
+          minLength: 3
+          maxLength: 100
+          example: Quevedo, Los Ríos
+        salarioMinimo:
+          type: number
+          format: double
+          minimum: 0
+          example: 850.00
+        salarioMaximo:
+          type: number
+          format: double
+          minimum: 0
+          example: 1200.00
+        moneda:
+          type: string
+          enum:
+            - USD
+          default: USD
+          example: USD
+        vacantesDisponibles:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 100
+          example: 2
+        fechaLimitePostulacion:
+          type: string
+          format: date
+          description: Fecha máxima de recepción de postulaciones en formato ISO-8601 (`YYYY-MM-DD`).
+          example: '2027-01-15'
+        correoContacto:
+          type: string
+          format: email
+          description: Correo corporativo de contacto del área de talento humano.
+          example: talento.humano@agroindustrialitoral.ec
+
+    OfertaUpdateRequest:
+      type: object
+      required:
+        - titulo
+        - descripcion
+        - requisitos
+        - carreraObjetivo
+        - modalidad
+        - tipoJornada
+        - ubicacion
+        - vacantesDisponibles
+        - fechaLimitePostulacion
+        - correoContacto
+      properties:
+        titulo:
+          type: string
+          minLength: 5
+          maxLength: 140
+          example: Desarrollador Backend Python / Microservicios Semi-Sr.
+        descripcion:
+          type: string
+          minLength: 20
+          maxLength: 2000
+          example: Desarrollo y mantenimiento de microservicios con Python, FastAPI, gRPC, RabbitMQ y PostgreSQL para plataforma logística en Quevedo.
+        requisitos:
+          type: array
+          minItems: 1
+          maxItems: 15
+          items:
+            type: string
+            minLength: 3
+            maxLength: 200
+          example:
+            - Título de Ingeniería en Software o Sistemas registrado en SENESCYT
+            - Experiencia práctica con Python 3.10+, gRPC y PostgreSQL
+            - Manejo de contenedores Docker
+        carreraObjetivo:
+          $ref: '#/components/schemas/CarreraObjetivo'
+        modalidad:
+          $ref: '#/components/schemas/ModalidadTrabajo'
+        tipoJornada:
+          $ref: '#/components/schemas/TipoJornada'
+        ubicacion:
+          type: string
+          minLength: 3
+          maxLength: 100
+          example: Quevedo, Los Ríos
+        salarioMinimo:
+          type: number
+          format: double
+          minimum: 0
+          example: 950.00
+        salarioMaximo:
+          type: number
+          format: double
+          minimum: 0
+          example: 1350.00
+        moneda:
+          type: string
+          enum:
+            - USD
+          default: USD
+          example: USD
+        vacantesDisponibles:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 100
+          example: 3
+        fechaLimitePostulacion:
+          type: string
+          format: date
+          example: '2027-01-31'
+        correoContacto:
+          type: string
+          format: email
+          example: talento.humano@agroindustrialitoral.ec
+
+    OfertaResumen:
+      type: object
+      required:
+        - id
+        - nombreEmpresa
+        - titulo
+        - carreraObjetivo
+        - modalidad
+        - ubicacion
+        - origen
+        - estado
+        - fechaLimitePostulacion
+        - fechaPublicacion
+      properties:
+        id:
+          type: string
+          example: OF-2026-001
+        nombreEmpresa:
+          type: string
+          example: Soluciones Agroindustriales del Litoral S.A.
+        titulo:
+          type: string
+          example: Desarrollador Backend Python / Microservicios Jr.
+        carreraObjetivo:
+          $ref: '#/components/schemas/CarreraObjetivo'
+        modalidad:
+          $ref: '#/components/schemas/ModalidadTrabajo'
+        ubicacion:
+          type: string
+          example: Quevedo, Los Ríos
+        salarioMinimo:
+          type: number
+          format: double
+          nullable: true
+          example: 850.00
+        salarioMaximo:
+          type: number
+          format: double
+          nullable: true
+          example: 1200.00
+        moneda:
+          type: string
+          example: USD
+        origen:
+          $ref: '#/components/schemas/OrigenOferta'
+        fuenteExterna:
+          type: string
+          nullable: true
+          description: Portal de origen cuando la vacante es `EXTERNA` (RF-10).
+          example: null
+        enlaceOriginal:
+          type: string
+          format: uri
+          nullable: true
+          description: URL verificable de la publicación original en portales externos (RF-10).
+          example: null
+        estado:
+          $ref: '#/components/schemas/EstadoOferta'
+        fechaLimitePostulacion:
+          type: string
+          format: date
+          example: '2027-01-15'
+        fechaPublicacion:
+          type: string
+          format: date-time
+          example: '2026-12-01T14:30:00Z'
+
+    OfertaResponse:
+      type: object
+      required:
+        - id
+        - nombreEmpresa
+        - titulo
+        - descripcion
+        - requisitos
+        - carreraObjetivo
+        - modalidad
+        - tipoJornada
+        - ubicacion
+        - vacantesDisponibles
+        - origen
+        - estado
+        - fechaLimitePostulacion
+        - correoContacto
+        - fechaPublicacion
+        - fechaActualizacion
+      properties:
+        id:
+          type: string
+          example: OF-2026-001
+        empresaId:
+          type: string
+          nullable: true
+          example: EMP-UTEQ-014
+        nombreEmpresa:
+          type: string
+          example: Soluciones Agroindustriales del Litoral S.A.
+        titulo:
+          type: string
+          example: Desarrollador Backend Python / Microservicios Jr.
+        descripcion:
+          type: string
+          example: Desarrollo y mantenimiento de servicios distribuidos con Python, FastAPI, gRPC y PostgreSQL para trazabilidad logística en Quevedo.
+        requisitos:
+          type: array
+          items:
+            type: string
+          example:
+            - Título de Ingeniería en Software o Sistemas registrado en SENESCYT
+            - Manejo de Python 3.10+ y bases de datos relacionales SQL
+        carreraObjetivo:
+          $ref: '#/components/schemas/CarreraObjetivo'
+        modalidad:
+          $ref: '#/components/schemas/ModalidadTrabajo'
+        tipoJornada:
+          $ref: '#/components/schemas/TipoJornada'
+        ubicacion:
+          type: string
+          example: Quevedo, Los Ríos
+        salarioMinimo:
+          type: number
+          format: double
+          nullable: true
+          example: 850.00
+        salarioMaximo:
+          type: number
+          format: double
+          nullable: true
+          example: 1200.00
+        moneda:
+          type: string
+          example: USD
+        vacantesDisponibles:
+          type: integer
+          format: int32
+          example: 2
+        origen:
+          $ref: '#/components/schemas/OrigenOferta'
+        fuenteExterna:
+          type: string
+          nullable: true
+          example: null
+        enlaceOriginal:
+          type: string
+          format: uri
+          nullable: true
+          example: null
+        estado:
+          $ref: '#/components/schemas/EstadoOferta'
+        motivoRechazo:
+          type: string
+          nullable: true
+          example: null
+        fechaLimitePostulacion:
+          type: string
+          format: date
+          example: '2027-01-15'
+        correoContacto:
+          type: string
+          format: email
+          example: talento.humano@agroindustrialitoral.ec
+        fechaPublicacion:
+          type: string
+          format: date-time
+          example: '2026-12-01T14:30:00Z'
+        fechaActualizacion:
+          type: string
+          format: date-time
+          example: '2026-12-01T14:30:00Z'
+
+    PaginacionMeta:
+      type: object
+      required:
+        - page
+        - size
+        - totalItems
+        - totalPages
+        - hasNext
+        - hasPrevious
+      properties:
+        page:
+          type: integer
+          format: int32
+          minimum: 1
+          example: 1
+        size:
+          type: integer
+          format: int32
+          minimum: 1
+          example: 10
+        totalItems:
+          type: integer
+          format: int32
+          minimum: 0
+          example: 2
+        totalPages:
+          type: integer
+          format: int32
+          minimum: 0
+          example: 1
+        hasNext:
+          type: boolean
+          example: false
+        hasPrevious:
+          type: boolean
+          example: false
+
+    OfertaPaginadaResponse:
+      type: object
+      required:
+        - data
+        - pagination
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/OfertaResumen'
+        pagination:
+          $ref: '#/components/schemas/PaginacionMeta'
+
+    RevisionCreateRequest:
+      type: object
+      required:
+        - decision
+        - revisorCorreo
+      properties:
+        decision:
+          type: string
+          enum:
+            - APROBADA
+            - RECHAZADA
+          description: Dictamen administrativo sobre la oferta pendiente (RF-09).
+          example: APROBADA
+        motivoRechazo:
+          type: string
+          nullable: true
+          maxLength: 500
+          description: Justificación obligatoria cuando `decision` es `RECHAZADA` (RF-09).
+          example: null
+        observaciones:
+          type: string
+          nullable: true
+          maxLength: 500
+          example: RUC empresarial verificado con coordinación de carrera; perfil acorde a Ingeniería en Software.
+        revisorCorreo:
+          type: string
+          format: email
+          description: Correo institucional del administrador UTEQ responsable de la revisión.
+          example: coordinacion.software@uteq.edu.ec
+
+    RevisionResponse:
+      type: object
+      required:
+        - revisionId
+        - ofertaId
+        - decision
+        - estadoResultante
+        - revisorId
+        - revisorCorreo
+        - fechaRevision
+      properties:
+        revisionId:
+          type: string
+          example: REV-2026-001
+        ofertaId:
+          type: string
+          example: OF-2026-001
+        decision:
+          type: string
+          enum:
+            - APROBADA
+            - RECHAZADA
+          example: APROBADA
+        estadoResultante:
+          $ref: '#/components/schemas/EstadoOferta'
+        motivoRechazo:
+          type: string
+          nullable: true
+          example: null
+        observaciones:
+          type: string
+          nullable: true
+          example: RUC empresarial verificado con coordinación de carrera; perfil acorde a Ingeniería en Software.
+        revisorId:
+          type: string
+          example: ADM-UTEQ-001
+        revisorCorreo:
+          type: string
+          format: email
+          example: coordinacion.software@uteq.edu.ec
+        fechaRevision:
+          type: string
+          format: date-time
+          example: '2026-12-01T16:45:00Z'
+
+    OfertaBajaResponse:
+      type: object
+      required:
+        - ofertaId
+        - estado
+        - motivoBaja
+        - fechaCierre
+        - mensaje
+      properties:
+        ofertaId:
+          type: string
+          example: OF-2026-001
+        estado:
+          $ref: '#/components/schemas/EstadoOferta'
+        motivoBaja:
+          type: string
+          enum:
+            - PLAZA_CUBIERTA
+            - RETIRADA_POR_EMPRESA
+            - BAJA_ADMINISTRATIVA
+          example: PLAZA_CUBIERTA
+        fechaCierre:
+          type: string
+          format: date-time
+          example: '2026-12-01T18:00:00Z'
+        mensaje:
+          type: string
+          example: La oferta laboral fue cerrada exitosamente y se publicó el evento oferta.cerrada en RabbitMQ.
+
+    ErrorDetail:
+      type: object
+      required:
+        - field
+        - issue
+      properties:
+        field:
+          type: string
+          description: Nombre del campo o parámetro que originó el error.
+          example: fechaLimitePostulacion
+        issue:
+          type: string
+          description: Regla de validación incumplida.
+          example: La fecha límite debe ser posterior a la fecha actual de publicación.
+
+    ErrorResponse:
+      type: object
+      description: Esquema canónico y uniforme para todos los mensajes de error HTTP del API REST.
+      required:
+        - timestamp
+        - status
+        - code
+        - message
+        - path
+        - correlationId
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+          description: Marca de tiempo UTC exacta en que se registró el error (RNF-06).
+          example: '2026-12-01T18:05:12Z'
+        status:
+          type: integer
+          format: int32
+          description: Código numérico de estado HTTP.
+          example: 400
+        code:
+          type: string
+          description: Código interno estandarizado del error de dominio.
+          example: VALIDATION_ERROR
+        message:
+          type: string
+          description: Descripción legible del error orientada al consumidor del API.
+          example: Los parámetros o el cuerpo de la solicitud contienen campos inválidos.
+        path:
+          type: string
+          description: Ruta URI invocada cuando se produjo el fallo.
+          example: /api/v1/ofertas
+        correlationId:
+          type: string
+          format: uuid
+          description: Identificador de trazabilidad propagado desde el API Gateway (RNF-06).
+          example: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+        details:
+          type: array
+          description: Lista opcional de errores puntuales por campo en fallos de validación (400).
+          items:
+            $ref: '#/components/schemas/ErrorDetail'
+
+  responses:
+    BadRequest400:
+      description: Solicitud inválida por error de formato, tipos incorrectos o reglas de negocio incumplidas.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            timestamp: '2026-12-01T18:05:12Z'
+            status: 400
+            code: VALIDATION_ERROR
+            message: Los parámetros o el cuerpo de la solicitud contienen campos inválidos.
+            path: /api/v1/ofertas
+            correlationId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+            details:
+              - field: fechaLimitePostulacion
+                issue: La fecha límite debe tener formato YYYY-MM-DD y ser futura.
+
+    Unauthorized401:
+      description: No autorizado por ausencia, expiración o firma inválida del token Bearer JWT.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            timestamp: '2026-12-01T18:06:00Z'
+            status: 401
+            code: UNAUTHORIZED_TOKEN
+            message: Se requiere un token Bearer JWT válido y vigente para acceder a este recurso protegido.
+            path: /api/v1/ofertas
+            correlationId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+            details: []
+
+    NotFound404:
+      description: El recurso solicitado o la entidad asociada no existe en el registro del servicio.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            timestamp: '2026-12-01T18:07:30Z'
+            status: 404
+            code: RESOURCE_NOT_FOUND
+            message: No se encontró la oferta laboral con el identificador especificado.
+            path: /api/v1/ofertas/OF-2026-999
+            correlationId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+            details: []
+
+    InternalServerError500:
+      description: Error interno no controlado en el microservicio o fallo de comunicación con la persistencia.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            timestamp: '2026-12-01T18:08:45Z'
+            status: 500
+            code: INTERNAL_SERVER_ERROR
+            message: Ocurrió un error interno al procesar la solicitud en el Servicio de Ofertas y Validación.
+            path: /api/v1/ofertas
+            correlationId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+            details: []
