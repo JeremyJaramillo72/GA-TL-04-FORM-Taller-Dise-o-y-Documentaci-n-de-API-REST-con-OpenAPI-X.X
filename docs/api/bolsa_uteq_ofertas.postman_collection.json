@@ -1,0 +1,1043 @@
+{
+  "info": {
+    "_postman_id": "9a71c5f0-8e3b-4d4a-9c21-6f01b2a34e10",
+    "name": "Bolsa de Empleos UTEQ — Servicio de Ofertas y Validación (OpenAPI 3.0.3)",
+    "description": "Colección oficial de Postman alineada con docs/api/openapi.yaml para el microservicio Servicio de Ofertas y Validación (GA-TL-04, ISR-701). Incluye variables {{baseUrl}} y {{token}} y ejemplos de solicitud/respuesta idénticos al contrato.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Listar ofertas laborales vigentes (GET /api/v1/ofertas)",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Correlation-ID",
+            "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/ofertas?page=1&size=10&carrera=Ingeniería en Software&modalidad=HIBRIDO&ubicacion=Quevedo&origen=INTERNA",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "ofertas"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1",
+              "description": "Número de página solicitada (inicia en 1)."
+            },
+            {
+              "key": "size",
+              "value": "10",
+              "description": "Cantidad de registros por página (máximo 50)."
+            },
+            {
+              "key": "carrera",
+              "value": "Ingeniería en Software",
+              "description": "Carrera UTEQ objetivo."
+            },
+            {
+              "key": "modalidad",
+              "value": "HIBRIDO",
+              "description": "Modalidad: PRESENCIAL, REMOTO o HIBRIDO."
+            },
+            {
+              "key": "ubicacion",
+              "value": "Quevedo",
+              "description": "Ciudad o provincia."
+            },
+            {
+              "key": "origen",
+              "value": "INTERNA",
+              "description": "Origen: INTERNA o EXTERNA."
+            }
+          ]
+        },
+        "description": "Devuelve una lista paginada de ofertas laborales aprobadas y vigentes permitiendo filtrar por carrera, modalidad, ubicación y origen (RF-03, RF-10). Ruta pública."
+      },
+      "response": [
+        {
+          "name": "200 OK - Catálogo paginado de ofertas",
+          "originalRequest": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas?page=1&size=10&carrera=Ingeniería en Software&modalidad=HIBRIDO&ubicacion=Quevedo&origen=INTERNA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Número de página solicitada (inicia en 1)."
+                },
+                {
+                  "key": "size",
+                  "value": "10",
+                  "description": "Cantidad de registros por página (máximo 50)."
+                },
+                {
+                  "key": "carrera",
+                  "value": "Ingeniería en Software",
+                  "description": "Carrera UTEQ objetivo."
+                },
+                {
+                  "key": "modalidad",
+                  "value": "HIBRIDO",
+                  "description": "Modalidad: PRESENCIAL, REMOTO o HIBRIDO."
+                },
+                {
+                  "key": "ubicacion",
+                  "value": "Quevedo",
+                  "description": "Ciudad o provincia."
+                },
+                {
+                  "key": "origen",
+                  "value": "INTERNA",
+                  "description": "Origen: INTERNA o EXTERNA."
+                }
+              ]
+            },
+            "description": "Devuelve una lista paginada de ofertas laborales aprobadas y vigentes permitiendo filtrar por carrera, modalidad, ubicación y origen (RF-03, RF-10). Ruta pública."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": [\n    {\n      \"id\": \"OF-2026-001\",\n      \"nombreEmpresa\": \"Soluciones Agroindustriales del Litoral S.A.\",\n      \"titulo\": \"Desarrollador Backend Python / Microservicios Jr.\",\n      \"carreraObjetivo\": \"Ingeniería en Software\",\n      \"modalidad\": \"HIBRIDO\",\n      \"ubicacion\": \"Quevedo, Los Ríos\",\n      \"salarioMinimo\": 850.0,\n      \"salarioMaximo\": 1200.0,\n      \"moneda\": \"USD\",\n      \"origen\": \"INTERNA\",\n      \"fuenteExterna\": null,\n      \"enlaceOriginal\": null,\n      \"estado\": \"APROBADA\",\n      \"fechaLimitePostulacion\": \"2027-01-15\",\n      \"fechaPublicacion\": \"2026-12-01T14:30:00Z\"\n    },\n    {\n      \"id\": \"OF-2026-002\",\n      \"nombreEmpresa\": \"Banco del Pacífico S.A.\",\n      \"titulo\": \"Ingeniero de Automatización de Pruebas QA\",\n      \"carreraObjetivo\": \"Ingeniería en Software\",\n      \"modalidad\": \"REMOTO\",\n      \"ubicacion\": \"Guayaquil, Guayas\",\n      \"salarioMinimo\": 1100.0,\n      \"salarioMaximo\": 1450.0,\n      \"moneda\": \"USD\",\n      \"origen\": \"EXTERNA\",\n      \"fuenteExterna\": \"Multitrabajo\",\n      \"enlaceOriginal\": \"https://www.multitrabajo.com.ec/empleos/ingeniero-qa-uteq-114029.html\",\n      \"estado\": \"APROBADA\",\n      \"fechaLimitePostulacion\": \"2027-01-25\",\n      \"fechaPublicacion\": \"2026-12-01T15:10:00Z\"\n    }\n  ],\n  \"pagination\": {\n    \"page\": 1,\n    \"size\": 10,\n    \"totalItems\": 2,\n    \"totalPages\": 1,\n    \"hasNext\": false,\n    \"hasPrevious\": false\n  }\n}"
+        },
+        {
+          "name": "400 Bad Request - Parámetros inválidos",
+          "originalRequest": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas?page=1&size=10&carrera=Ingeniería en Software&modalidad=HIBRIDO&ubicacion=Quevedo&origen=INTERNA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Número de página solicitada (inicia en 1)."
+                },
+                {
+                  "key": "size",
+                  "value": "10",
+                  "description": "Cantidad de registros por página (máximo 50)."
+                },
+                {
+                  "key": "carrera",
+                  "value": "Ingeniería en Software",
+                  "description": "Carrera UTEQ objetivo."
+                },
+                {
+                  "key": "modalidad",
+                  "value": "HIBRIDO",
+                  "description": "Modalidad: PRESENCIAL, REMOTO o HIBRIDO."
+                },
+                {
+                  "key": "ubicacion",
+                  "value": "Quevedo",
+                  "description": "Ciudad o provincia."
+                },
+                {
+                  "key": "origen",
+                  "value": "INTERNA",
+                  "description": "Origen: INTERNA o EXTERNA."
+                }
+              ]
+            },
+            "description": "Devuelve una lista paginada de ofertas laborales aprobadas y vigentes permitiendo filtrar por carrera, modalidad, ubicación y origen (RF-03, RF-10). Ruta pública."
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:05:12Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"Los parámetros o el cuerpo de la solicitud contienen campos inválidos.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": [\n    {\n      \"field\": \"fechaLimitePostulacion\",\n      \"issue\": \"La fecha límite debe tener formato YYYY-MM-DD y ser futura.\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "404 Not Found - Página sin resultados",
+          "originalRequest": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas?page=1&size=10&carrera=Ingeniería en Software&modalidad=HIBRIDO&ubicacion=Quevedo&origen=INTERNA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Número de página solicitada (inicia en 1)."
+                },
+                {
+                  "key": "size",
+                  "value": "10",
+                  "description": "Cantidad de registros por página (máximo 50)."
+                },
+                {
+                  "key": "carrera",
+                  "value": "Ingeniería en Software",
+                  "description": "Carrera UTEQ objetivo."
+                },
+                {
+                  "key": "modalidad",
+                  "value": "HIBRIDO",
+                  "description": "Modalidad: PRESENCIAL, REMOTO o HIBRIDO."
+                },
+                {
+                  "key": "ubicacion",
+                  "value": "Quevedo",
+                  "description": "Ciudad o provincia."
+                },
+                {
+                  "key": "origen",
+                  "value": "INTERNA",
+                  "description": "Origen: INTERNA o EXTERNA."
+                }
+              ]
+            },
+            "description": "Devuelve una lista paginada de ofertas laborales aprobadas y vigentes permitiendo filtrar por carrera, modalidad, ubicación y origen (RF-03, RF-10). Ruta pública."
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:07:30Z\",\n  \"status\": 404,\n  \"code\": \"RESOURCE_NOT_FOUND\",\n  \"message\": \"No se encontró la oferta laboral con el identificador especificado.\",\n  \"path\": \"/api/v1/ofertas/OF-2026-999\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas?page=1&size=10&carrera=Ingeniería en Software&modalidad=HIBRIDO&ubicacion=Quevedo&origen=INTERNA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Número de página solicitada (inicia en 1)."
+                },
+                {
+                  "key": "size",
+                  "value": "10",
+                  "description": "Cantidad de registros por página (máximo 50)."
+                },
+                {
+                  "key": "carrera",
+                  "value": "Ingeniería en Software",
+                  "description": "Carrera UTEQ objetivo."
+                },
+                {
+                  "key": "modalidad",
+                  "value": "HIBRIDO",
+                  "description": "Modalidad: PRESENCIAL, REMOTO o HIBRIDO."
+                },
+                {
+                  "key": "ubicacion",
+                  "value": "Quevedo",
+                  "description": "Ciudad o provincia."
+                },
+                {
+                  "key": "origen",
+                  "value": "INTERNA",
+                  "description": "Origen: INTERNA o EXTERNA."
+                }
+              ]
+            },
+            "description": "Devuelve una lista paginada de ofertas laborales aprobadas y vigentes permitiendo filtrar por carrera, modalidad, ubicación y origen (RF-03, RF-10). Ruta pública."
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:08:45Z\",\n  \"status\": 500,\n  \"code\": \"INTERNAL_SERVER_ERROR\",\n  \"message\": \"Ocurrió un error interno al procesar la solicitud en el Servicio de Ofertas y Validación.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. Registrar nueva oferta laboral (POST /api/v1/ofertas)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Correlation-ID",
+            "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"empresaId\": \"EMP-UTEQ-014\",\n  \"nombreEmpresa\": \"Soluciones Agroindustriales del Litoral S.A.\",\n  \"titulo\": \"Desarrollador Backend Python / Microservicios Jr.\",\n  \"descripcion\": \"Desarrollo y mantenimiento de servicios distribuidos con Python, FastAPI, gRPC y PostgreSQL para trazabilidad logística en Quevedo.\",\n  \"requisitos\": [\n    \"Título de Ingeniería en Software o Sistemas registrado en SENESCYT\",\n    \"Manejo de Python 3.10+ y bases de datos relacionales SQL\",\n    \"Conocimientos básicos de contenedores Docker y control de versiones Git\"\n  ],\n  \"carreraObjetivo\": \"Ingeniería en Software\",\n  \"modalidad\": \"HIBRIDO\",\n  \"tipoJornada\": \"TIEMPO_COMPLETO\",\n  \"ubicacion\": \"Quevedo, Los Ríos\",\n  \"salarioMinimo\": 850.0,\n  \"salarioMaximo\": 1200.0,\n  \"moneda\": \"USD\",\n  \"vacantesDisponibles\": 2,\n  \"fechaLimitePostulacion\": \"2027-01-15\",\n  \"correoContacto\": \"talento.humano@agroindustrialitoral.ec\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/ofertas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "ofertas"
+          ]
+        },
+        "description": "Registra una nueva oferta laboral por parte de una empresa colaboradora autenticada con Bearer JWT (RF-07). Ingresa en estado PENDIENTE_VALIDACION."
+      },
+      "response": [
+        {
+          "name": "201 Created - Oferta pendiente de validación",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"empresaId\": \"EMP-UTEQ-014\",\n  \"nombreEmpresa\": \"Soluciones Agroindustriales del Litoral S.A.\",\n  \"titulo\": \"Desarrollador Backend Python / Microservicios Jr.\",\n  \"descripcion\": \"Desarrollo y mantenimiento de servicios distribuidos con Python, FastAPI, gRPC y PostgreSQL para trazabilidad logística en Quevedo.\",\n  \"requisitos\": [\n    \"Título de Ingeniería en Software o Sistemas registrado en SENESCYT\",\n    \"Manejo de Python 3.10+ y bases de datos relacionales SQL\",\n    \"Conocimientos básicos de contenedores Docker y control de versiones Git\"\n  ],\n  \"carreraObjetivo\": \"Ingeniería en Software\",\n  \"modalidad\": \"HIBRIDO\",\n  \"tipoJornada\": \"TIEMPO_COMPLETO\",\n  \"ubicacion\": \"Quevedo, Los Ríos\",\n  \"salarioMinimo\": 850.0,\n  \"salarioMaximo\": 1200.0,\n  \"moneda\": \"USD\",\n  \"vacantesDisponibles\": 2,\n  \"fechaLimitePostulacion\": \"2027-01-15\",\n  \"correoContacto\": \"talento.humano@agroindustrialitoral.ec\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas"
+              ]
+            },
+            "description": "Registra una nueva oferta laboral por parte de una empresa colaboradora autenticada con Bearer JWT (RF-07). Ingresa en estado PENDIENTE_VALIDACION."
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            },
+            {
+              "key": "Location",
+              "value": "/api/v1/ofertas/OF-2026-001"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": \"OF-2026-001\",\n  \"empresaId\": \"EMP-UTEQ-014\",\n  \"nombreEmpresa\": \"Soluciones Agroindustriales del Litoral S.A.\",\n  \"titulo\": \"Desarrollador Backend Python / Microservicios Jr.\",\n  \"descripcion\": \"Desarrollo y mantenimiento de servicios distribuidos con Python, FastAPI, gRPC y PostgreSQL para trazabilidad logística en Quevedo.\",\n  \"requisitos\": [\n    \"Título de Ingeniería en Software o Sistemas registrado en SENESCYT\",\n    \"Manejo de Python 3.10+ y bases de datos relacionales SQL\",\n    \"Conocimientos básicos de contenedores Docker y control de versiones Git\"\n  ],\n  \"carreraObjetivo\": \"Ingeniería en Software\",\n  \"modalidad\": \"HIBRIDO\",\n  \"tipoJornada\": \"TIEMPO_COMPLETO\",\n  \"ubicacion\": \"Quevedo, Los Ríos\",\n  \"salarioMinimo\": 850.0,\n  \"salarioMaximo\": 1200.0,\n  \"moneda\": \"USD\",\n  \"vacantesDisponibles\": 2,\n  \"origen\": \"INTERNA\",\n  \"fuenteExterna\": null,\n  \"enlaceOriginal\": null,\n  \"estado\": \"PENDIENTE_VALIDACION\",\n  \"motivoRechazo\": null,\n  \"fechaLimitePostulacion\": \"2027-01-15\",\n  \"correoContacto\": \"talento.humano@agroindustrialitoral.ec\",\n  \"fechaPublicacion\": \"2026-12-01T14:30:00Z\",\n  \"fechaActualizacion\": \"2026-12-01T14:30:00Z\"\n}"
+        },
+        {
+          "name": "400 Bad Request - Cuerpo inválido",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"empresaId\": \"EMP-UTEQ-014\",\n  \"nombreEmpresa\": \"Soluciones Agroindustriales del Litoral S.A.\",\n  \"titulo\": \"Desarrollador Backend Python / Microservicios Jr.\",\n  \"descripcion\": \"Desarrollo y mantenimiento de servicios distribuidos con Python, FastAPI, gRPC y PostgreSQL para trazabilidad logística en Quevedo.\",\n  \"requisitos\": [\n    \"Título de Ingeniería en Software o Sistemas registrado en SENESCYT\",\n    \"Manejo de Python 3.10+ y bases de datos relacionales SQL\",\n    \"Conocimientos básicos de contenedores Docker y control de versiones Git\"\n  ],\n  \"carreraObjetivo\": \"Ingeniería en Software\",\n  \"modalidad\": \"HIBRIDO\",\n  \"tipoJornada\": \"TIEMPO_COMPLETO\",\n  \"ubicacion\": \"Quevedo, Los Ríos\",\n  \"salarioMinimo\": 850.0,\n  \"salarioMaximo\": 1200.0,\n  \"moneda\": \"USD\",\n  \"vacantesDisponibles\": 2,\n  \"fechaLimitePostulacion\": \"2027-01-15\",\n  \"correoContacto\": \"talento.humano@agroindustrialitoral.ec\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas"
+              ]
+            },
+            "description": "Registra una nueva oferta laboral por parte de una empresa colaboradora autenticada con Bearer JWT (RF-07). Ingresa en estado PENDIENTE_VALIDACION."
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:05:12Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"Los parámetros o el cuerpo de la solicitud contienen campos inválidos.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": [\n    {\n      \"field\": \"fechaLimitePostulacion\",\n      \"issue\": \"La fecha límite debe tener formato YYYY-MM-DD y ser futura.\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "401 Unauthorized - Token JWT faltante o inválido",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"empresaId\": \"EMP-UTEQ-014\",\n  \"nombreEmpresa\": \"Soluciones Agroindustriales del Litoral S.A.\",\n  \"titulo\": \"Desarrollador Backend Python / Microservicios Jr.\",\n  \"descripcion\": \"Desarrollo y mantenimiento de servicios distribuidos con Python, FastAPI, gRPC y PostgreSQL para trazabilidad logística en Quevedo.\",\n  \"requisitos\": [\n    \"Título de Ingeniería en Software o Sistemas registrado en SENESCYT\",\n    \"Manejo de Python 3.10+ y bases de datos relacionales SQL\",\n    \"Conocimientos básicos de contenedores Docker y control de versiones Git\"\n  ],\n  \"carreraObjetivo\": \"Ingeniería en Software\",\n  \"modalidad\": \"HIBRIDO\",\n  \"tipoJornada\": \"TIEMPO_COMPLETO\",\n  \"ubicacion\": \"Quevedo, Los Ríos\",\n  \"salarioMinimo\": 850.0,\n  \"salarioMaximo\": 1200.0,\n  \"moneda\": \"USD\",\n  \"vacantesDisponibles\": 2,\n  \"fechaLimitePostulacion\": \"2027-01-15\",\n  \"correoContacto\": \"talento.humano@agroindustrialitoral.ec\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas"
+              ]
+            },
+            "description": "Registra una nueva oferta laboral por parte de una empresa colaboradora autenticada con Bearer JWT (RF-07). Ingresa en estado PENDIENTE_VALIDACION."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:06:00Z\",\n  \"status\": 401,\n  \"code\": \"UNAUTHORIZED_TOKEN\",\n  \"message\": \"Se requiere un token Bearer JWT válido y vigente para acceder a este recurso protegido.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        },
+        {
+          "name": "404 Not Found - Empresa no registrada",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"empresaId\": \"EMP-UTEQ-014\",\n  \"nombreEmpresa\": \"Soluciones Agroindustriales del Litoral S.A.\",\n  \"titulo\": \"Desarrollador Backend Python / Microservicios Jr.\",\n  \"descripcion\": \"Desarrollo y mantenimiento de servicios distribuidos con Python, FastAPI, gRPC y PostgreSQL para trazabilidad logística en Quevedo.\",\n  \"requisitos\": [\n    \"Título de Ingeniería en Software o Sistemas registrado en SENESCYT\",\n    \"Manejo de Python 3.10+ y bases de datos relacionales SQL\",\n    \"Conocimientos básicos de contenedores Docker y control de versiones Git\"\n  ],\n  \"carreraObjetivo\": \"Ingeniería en Software\",\n  \"modalidad\": \"HIBRIDO\",\n  \"tipoJornada\": \"TIEMPO_COMPLETO\",\n  \"ubicacion\": \"Quevedo, Los Ríos\",\n  \"salarioMinimo\": 850.0,\n  \"salarioMaximo\": 1200.0,\n  \"moneda\": \"USD\",\n  \"vacantesDisponibles\": 2,\n  \"fechaLimitePostulacion\": \"2027-01-15\",\n  \"correoContacto\": \"talento.humano@agroindustrialitoral.ec\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas"
+              ]
+            },
+            "description": "Registra una nueva oferta laboral por parte de una empresa colaboradora autenticada con Bearer JWT (RF-07). Ingresa en estado PENDIENTE_VALIDACION."
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:07:30Z\",\n  \"status\": 404,\n  \"code\": \"RESOURCE_NOT_FOUND\",\n  \"message\": \"No se encontró la oferta laboral con el identificador especificado.\",\n  \"path\": \"/api/v1/ofertas/OF-2026-999\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"empresaId\": \"EMP-UTEQ-014\",\n  \"nombreEmpresa\": \"Soluciones Agroindustriales del Litoral S.A.\",\n  \"titulo\": \"Desarrollador Backend Python / Microservicios Jr.\",\n  \"descripcion\": \"Desarrollo y mantenimiento de servicios distribuidos con Python, FastAPI, gRPC y PostgreSQL para trazabilidad logística en Quevedo.\",\n  \"requisitos\": [\n    \"Título de Ingeniería en Software o Sistemas registrado en SENESCYT\",\n    \"Manejo de Python 3.10+ y bases de datos relacionales SQL\",\n    \"Conocimientos básicos de contenedores Docker y control de versiones Git\"\n  ],\n  \"carreraObjetivo\": \"Ingeniería en Software\",\n  \"modalidad\": \"HIBRIDO\",\n  \"tipoJornada\": \"TIEMPO_COMPLETO\",\n  \"ubicacion\": \"Quevedo, Los Ríos\",\n  \"salarioMinimo\": 850.0,\n  \"salarioMaximo\": 1200.0,\n  \"moneda\": \"USD\",\n  \"vacantesDisponibles\": 2,\n  \"fechaLimitePostulacion\": \"2027-01-15\",\n  \"correoContacto\": \"talento.humano@agroindustrialitoral.ec\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas"
+              ]
+            },
+            "description": "Registra una nueva oferta laboral por parte de una empresa colaboradora autenticada con Bearer JWT (RF-07). Ingresa en estado PENDIENTE_VALIDACION."
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:08:45Z\",\n  \"status\": 500,\n  \"code\": \"INTERNAL_SERVER_ERROR\",\n  \"message\": \"Ocurrió un error interno al procesar la solicitud en el Servicio de Ofertas y Validación.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. Consultar oferta laboral por ID (GET /api/v1/ofertas/{ofertaId})",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Correlation-ID",
+            "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "ofertas",
+            ":ofertaId"
+          ],
+          "variable": [
+            {
+              "key": "ofertaId",
+              "value": "OF-2026-001",
+              "description": "Identificador único de la oferta laboral."
+            }
+          ]
+        },
+        "description": "Consulta el detalle completo de una oferta laboral específica mediante su identificador único ofertaId (RF-03, RF-10). Ruta pública."
+      },
+      "response": [
+        {
+          "name": "200 OK - Detalle de oferta laboral",
+          "originalRequest": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId"
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral."
+                }
+              ]
+            },
+            "description": "Consulta el detalle completo de una oferta laboral específica mediante su identificador único ofertaId (RF-03, RF-10). Ruta pública."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": \"OF-2026-001\",\n  \"empresaId\": \"EMP-UTEQ-014\",\n  \"nombreEmpresa\": \"Soluciones Agroindustriales del Litoral S.A.\",\n  \"titulo\": \"Desarrollador Backend Python / Microservicios Jr.\",\n  \"descripcion\": \"Desarrollo y mantenimiento de servicios distribuidos con Python, FastAPI, gRPC y PostgreSQL para trazabilidad logística en Quevedo.\",\n  \"requisitos\": [\n    \"Título de Ingeniería en Software o Sistemas registrado en SENESCYT\",\n    \"Manejo de Python 3.10+ y bases de datos relacionales SQL\",\n    \"Conocimientos básicos de contenedores Docker y control de versiones Git\"\n  ],\n  \"carreraObjetivo\": \"Ingeniería en Software\",\n  \"modalidad\": \"HIBRIDO\",\n  \"tipoJornada\": \"TIEMPO_COMPLETO\",\n  \"ubicacion\": \"Quevedo, Los Ríos\",\n  \"salarioMinimo\": 850.0,\n  \"salarioMaximo\": 1200.0,\n  \"moneda\": \"USD\",\n  \"vacantesDisponibles\": 2,\n  \"origen\": \"INTERNA\",\n  \"fuenteExterna\": null,\n  \"enlaceOriginal\": null,\n  \"estado\": \"APROBADA\",\n  \"motivoRechazo\": null,\n  \"fechaLimitePostulacion\": \"2027-01-15\",\n  \"correoContacto\": \"talento.humano@agroindustrialitoral.ec\",\n  \"fechaPublicacion\": \"2026-12-01T14:30:00Z\",\n  \"fechaActualizacion\": \"2026-12-01T16:45:00Z\"\n}"
+        },
+        {
+          "name": "400 Bad Request - Formato de ID inválido",
+          "originalRequest": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId"
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral."
+                }
+              ]
+            },
+            "description": "Consulta el detalle completo de una oferta laboral específica mediante su identificador único ofertaId (RF-03, RF-10). Ruta pública."
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:05:12Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"Los parámetros o el cuerpo de la solicitud contienen campos inválidos.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": [\n    {\n      \"field\": \"fechaLimitePostulacion\",\n      \"issue\": \"La fecha límite debe tener formato YYYY-MM-DD y ser futura.\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "404 Not Found - Oferta inexistente",
+          "originalRequest": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId"
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral."
+                }
+              ]
+            },
+            "description": "Consulta el detalle completo de una oferta laboral específica mediante su identificador único ofertaId (RF-03, RF-10). Ruta pública."
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:07:30Z\",\n  \"status\": 404,\n  \"code\": \"RESOURCE_NOT_FOUND\",\n  \"message\": \"No se encontró la oferta laboral con el identificador especificado.\",\n  \"path\": \"/api/v1/ofertas/OF-2026-999\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId"
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral."
+                }
+              ]
+            },
+            "description": "Consulta el detalle completo de una oferta laboral específica mediante su identificador único ofertaId (RF-03, RF-10). Ruta pública."
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:08:45Z\",\n  \"status\": 500,\n  \"code\": \"INTERNAL_SERVER_ERROR\",\n  \"message\": \"Ocurrió un error interno al procesar la solicitud en el Servicio de Ofertas y Validación.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJFTVAtVVRFUS0wMTQiLCJlbWFpbCI6InRhbGVudG8uaHVtYW5vQGFncm9pbmR1c3RyaWFsaXRvcmFsLmVjIiwicm9sIjoiRU1QUkVTQSIsImlhdCI6MTc5NjE2MDAwMCwiZXhwIjoxNzk2MTYzNjAwfQ.ejemplo_firma_rs256_uteq",
+      "type": "string"
+    }
+  ]
+}
