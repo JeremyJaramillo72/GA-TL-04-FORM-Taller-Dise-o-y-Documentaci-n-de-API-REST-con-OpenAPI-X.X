@@ -1,0 +1,80 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}}\\[0.12cm]
+    {\large Facultad de Ciencias de la Computación}\\[0.08cm]
+    {\large Carrera de Ingeniería en Software}\\[0.32cm]
+
+    \rule{\linewidth}{0.5mm}\\[0.20cm]
+    {\LARGE \textbf{Bolsa de Empleos para Graduados UTEQ}}\\[0.14cm]
+    {\large Taller de Diseño y Documentación del API REST con OpenAPI (\texttt{GA-TL-04 --- FORM})\\Microservicio Principal: \textbf{Servicio de Ofertas y Validación}}\\[0.12cm]
+    \rule{\linewidth}{0.5mm}\\[0.30cm]
+
+    \textbf{Asignatura:} Aplicaciones Distribuidas (\texttt{ISR-701}) \quad|\quad
+    \textbf{Nivel:} 7.º ``A'' \quad|\quad
+    \textbf{Periodo:} SPA 2026--2027\\[0.10cm]
+    \textbf{Docente:} Gleiston Cicerón Guerrero Ulloa, PhD \quad|\quad
+    \textbf{Semana:} 6 (diciembre de 2026)
+\end{center}
+
+\vspace{0.25cm}
+
+\noindent{\large\textbf{1. Integrantes del equipo}}\\[0.14cm]
+\noindent\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X l l}
+    \toprule
+    \textbf{Estudiante} & \textbf{Rol en el PFC} & \textbf{Usuario GitHub} \\
+    \midrule
+    Luis Jeremy Jaramillo Acosta & Arquitecto & \texttt{@JeremyJaramillo72} \\
+    Kenny Isaías España Vera & Líder de Desarrollo & \texttt{@kespanav} \\
+    Heiner Ariel Zambrano Ronquillo & Responsable de Calidad & \texttt{@Heiner-ZZZ} \\
+    Luis Alberto Paca Pilataza & Responsable de Documentación & \texttt{@Luis-paca} \\
+    \bottomrule
+\end{tabularx}
+
+\vspace{0.40cm}
+
+\noindent{\large\textbf{2. URL del repositorio público en GitHub (completa en una sola línea)}}\\[0.14cm]
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+    \centering\vspace{0.18cm}%
+    \href{https://github.com/JeremyJaramillo72/GA-TL-04-FORM-Taller-Dise-o-y-Documentaci-n-de-API-REST-con-OpenAPI-X.X}{%
+        \resizebox{0.97\linewidth}{!}{\texttt{https://github.com/JeremyJaramillo72/GA-TL-04-FORM-Taller-Dise-o-y-Documentaci-n-de-API-REST-con-OpenAPI-X.X}}%
+    }%
+    \vspace{0.18cm}%
+}}
+
+\vspace{0.40cm}
+
+\noindent{\large\textbf{3. Resumen de entregables alojados en el repositorio}}\\[0.14cm]
+{\small
+\noindent\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.8cm} X}
+    \toprule
+    \textbf{Ruta en el repositorio} & \textbf{Descripción del entregable} \\
+    \midrule
+    \texttt{docs/api/openapi.yaml} & Contrato \texttt{OpenAPI 3.0.3} del \textit{Servicio de Ofertas y Validación} con 6~\textit{endpoints} REST bajo \texttt{/api/v1}, paginación, autenticación \texttt{Bearer JWT} y formato único de errores (\texttt{ErrorResponse}). \\
+    \texttt{docs/api/*.postman\_collection.json} & Colección exportada de Postman v2.1 con los 6~\textit{endpoints}, ejemplos coincidentes con el contrato y variables \texttt{\{\{baseUrl\}\}} y \texttt{\{\{token\}\}}. \\
+    \texttt{docs/evidencias/} & Captura de validación sin errores en \textit{Swagger Editor} mostrando fecha y hora del sistema. \\
+    \texttt{docs/main.tex}, \texttt{docs/main.pdf} & Documento breve (2~páginas) con justificación de diseño REST, trazabilidad hacia \texttt{RF-03}, \texttt{RF-07}, \texttt{RF-09} y \texttt{RF-10}, tabla de aportes y declaración de uso de IA. \\
+    \bottomrule
+\end{tabularx}
+}
+
+\vfill
+\begin{center}
+    \rule{0.7\linewidth}{0.3mm}\\[0.12cm]
+    {\small Hoja única de entrega para el SGA (\texttt{GA-TL-04}) --- Quevedo, Los Ríos, Ecuador --- Diciembre de 2026}
+\end{center}
+
+\end{document}
