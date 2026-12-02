@@ -1026,6 +1026,1273 @@
           "body": "{\n  \"timestamp\": \"2026-12-01T18:08:45Z\",\n  \"status\": 500,\n  \"code\": \"INTERNAL_SERVER_ERROR\",\n  \"message\": \"Ocurrió un error interno al procesar la solicitud en el Servicio de Ofertas y Validación.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
         }
       ]
+    },
+    {
+      "name": "4. Actualizar oferta laboral por ID (PUT /api/v1/ofertas/{ofertaId})",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Correlation-ID",
+            "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Desarrollador Backend Python / Microservicios Semi-Sr.\",\n  \"descripcion\": \"Desarrollo y mantenimiento de microservicios con Python, FastAPI, gRPC, RabbitMQ y PostgreSQL para plataforma logística en Quevedo.\",\n  \"requisitos\": [\n    \"Título de Ingeniería en Software o Sistemas registrado en SENESCYT\",\n    \"Experiencia práctica con Python 3.10+, gRPC y PostgreSQL\",\n    \"Manejo de contenedores Docker\"\n  ],\n  \"carreraObjetivo\": \"Ingeniería en Software\",\n  \"modalidad\": \"HIBRIDO\",\n  \"tipoJornada\": \"TIEMPO_COMPLETO\",\n  \"ubicacion\": \"Quevedo, Los Ríos\",\n  \"salarioMinimo\": 950.0,\n  \"salarioMaximo\": 1350.0,\n  \"moneda\": \"USD\",\n  \"vacantesDisponibles\": 3,\n  \"fechaLimitePostulacion\": \"2027-01-31\",\n  \"correoContacto\": \"talento.humano@agroindustrialitoral.ec\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "ofertas",
+            ":ofertaId"
+          ],
+          "variable": [
+            {
+              "key": "ofertaId",
+              "value": "OF-2026-001",
+              "description": "Identificador único de la oferta laboral."
+            }
+          ]
+        },
+        "description": "Actualiza los datos de una oferta laboral existente por su identificador (RF-07). Protegida con Bearer JWT (rol EMPRESA)."
+      },
+      "response": [
+        {
+          "name": "200 OK - Oferta actualizada",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Desarrollador Backend Python / Microservicios Semi-Sr.\",\n  \"descripcion\": \"Desarrollo y mantenimiento de microservicios con Python, FastAPI, gRPC, RabbitMQ y PostgreSQL para plataforma logística en Quevedo.\",\n  \"requisitos\": [\n    \"Título de Ingeniería en Software o Sistemas registrado en SENESCYT\",\n    \"Experiencia práctica con Python 3.10+, gRPC y PostgreSQL\",\n    \"Manejo de contenedores Docker\"\n  ],\n  \"carreraObjetivo\": \"Ingeniería en Software\",\n  \"modalidad\": \"HIBRIDO\",\n  \"tipoJornada\": \"TIEMPO_COMPLETO\",\n  \"ubicacion\": \"Quevedo, Los Ríos\",\n  \"salarioMinimo\": 950.0,\n  \"salarioMaximo\": 1350.0,\n  \"moneda\": \"USD\",\n  \"vacantesDisponibles\": 3,\n  \"fechaLimitePostulacion\": \"2027-01-31\",\n  \"correoContacto\": \"talento.humano@agroindustrialitoral.ec\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId"
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral."
+                }
+              ]
+            },
+            "description": "Actualiza los datos de una oferta laboral existente por su identificador (RF-07). Protegida con Bearer JWT (rol EMPRESA)."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": \"OF-2026-001\",\n  \"empresaId\": \"EMP-UTEQ-014\",\n  \"nombreEmpresa\": \"Soluciones Agroindustriales del Litoral S.A.\",\n  \"titulo\": \"Desarrollador Backend Python / Microservicios Semi-Sr.\",\n  \"descripcion\": \"Desarrollo y mantenimiento de microservicios con Python, FastAPI, gRPC, RabbitMQ y PostgreSQL para plataforma logística en Quevedo.\",\n  \"requisitos\": [\n    \"Título de Ingeniería en Software o Sistemas registrado en SENESCYT\",\n    \"Experiencia práctica con Python 3.10+, gRPC y PostgreSQL\",\n    \"Manejo de contenedores Docker\"\n  ],\n  \"carreraObjetivo\": \"Ingeniería en Software\",\n  \"modalidad\": \"HIBRIDO\",\n  \"tipoJornada\": \"TIEMPO_COMPLETO\",\n  \"ubicacion\": \"Quevedo, Los Ríos\",\n  \"salarioMinimo\": 950.0,\n  \"salarioMaximo\": 1350.0,\n  \"moneda\": \"USD\",\n  \"vacantesDisponibles\": 3,\n  \"origen\": \"INTERNA\",\n  \"fuenteExterna\": null,\n  \"enlaceOriginal\": null,\n  \"estado\": \"APROBADA\",\n  \"motivoRechazo\": null,\n  \"fechaLimitePostulacion\": \"2027-01-31\",\n  \"correoContacto\": \"talento.humano@agroindustrialitoral.ec\",\n  \"fechaPublicacion\": \"2026-12-01T14:30:00Z\",\n  \"fechaActualizacion\": \"2026-12-01T17:20:00Z\"\n}"
+        },
+        {
+          "name": "400 Bad Request - Datos inválidos",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Desarrollador Backend Python / Microservicios Semi-Sr.\",\n  \"descripcion\": \"Desarrollo y mantenimiento de microservicios con Python, FastAPI, gRPC, RabbitMQ y PostgreSQL para plataforma logística en Quevedo.\",\n  \"requisitos\": [\n    \"Título de Ingeniería en Software o Sistemas registrado en SENESCYT\",\n    \"Experiencia práctica con Python 3.10+, gRPC y PostgreSQL\",\n    \"Manejo de contenedores Docker\"\n  ],\n  \"carreraObjetivo\": \"Ingeniería en Software\",\n  \"modalidad\": \"HIBRIDO\",\n  \"tipoJornada\": \"TIEMPO_COMPLETO\",\n  \"ubicacion\": \"Quevedo, Los Ríos\",\n  \"salarioMinimo\": 950.0,\n  \"salarioMaximo\": 1350.0,\n  \"moneda\": \"USD\",\n  \"vacantesDisponibles\": 3,\n  \"fechaLimitePostulacion\": \"2027-01-31\",\n  \"correoContacto\": \"talento.humano@agroindustrialitoral.ec\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId"
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral."
+                }
+              ]
+            },
+            "description": "Actualiza los datos de una oferta laboral existente por su identificador (RF-07). Protegida con Bearer JWT (rol EMPRESA)."
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:05:12Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"Los parámetros o el cuerpo de la solicitud contienen campos inválidos.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": [\n    {\n      \"field\": \"fechaLimitePostulacion\",\n      \"issue\": \"La fecha límite debe tener formato YYYY-MM-DD y ser futura.\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "401 Unauthorized - Token JWT faltante o inválido",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Desarrollador Backend Python / Microservicios Semi-Sr.\",\n  \"descripcion\": \"Desarrollo y mantenimiento de microservicios con Python, FastAPI, gRPC, RabbitMQ y PostgreSQL para plataforma logística en Quevedo.\",\n  \"requisitos\": [\n    \"Título de Ingeniería en Software o Sistemas registrado en SENESCYT\",\n    \"Experiencia práctica con Python 3.10+, gRPC y PostgreSQL\",\n    \"Manejo de contenedores Docker\"\n  ],\n  \"carreraObjetivo\": \"Ingeniería en Software\",\n  \"modalidad\": \"HIBRIDO\",\n  \"tipoJornada\": \"TIEMPO_COMPLETO\",\n  \"ubicacion\": \"Quevedo, Los Ríos\",\n  \"salarioMinimo\": 950.0,\n  \"salarioMaximo\": 1350.0,\n  \"moneda\": \"USD\",\n  \"vacantesDisponibles\": 3,\n  \"fechaLimitePostulacion\": \"2027-01-31\",\n  \"correoContacto\": \"talento.humano@agroindustrialitoral.ec\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId"
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral."
+                }
+              ]
+            },
+            "description": "Actualiza los datos de una oferta laboral existente por su identificador (RF-07). Protegida con Bearer JWT (rol EMPRESA)."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:06:00Z\",\n  \"status\": 401,\n  \"code\": \"UNAUTHORIZED_TOKEN\",\n  \"message\": \"Se requiere un token Bearer JWT válido y vigente para acceder a este recurso protegido.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        },
+        {
+          "name": "404 Not Found - Oferta inexistente",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Desarrollador Backend Python / Microservicios Semi-Sr.\",\n  \"descripcion\": \"Desarrollo y mantenimiento de microservicios con Python, FastAPI, gRPC, RabbitMQ y PostgreSQL para plataforma logística en Quevedo.\",\n  \"requisitos\": [\n    \"Título de Ingeniería en Software o Sistemas registrado en SENESCYT\",\n    \"Experiencia práctica con Python 3.10+, gRPC y PostgreSQL\",\n    \"Manejo de contenedores Docker\"\n  ],\n  \"carreraObjetivo\": \"Ingeniería en Software\",\n  \"modalidad\": \"HIBRIDO\",\n  \"tipoJornada\": \"TIEMPO_COMPLETO\",\n  \"ubicacion\": \"Quevedo, Los Ríos\",\n  \"salarioMinimo\": 950.0,\n  \"salarioMaximo\": 1350.0,\n  \"moneda\": \"USD\",\n  \"vacantesDisponibles\": 3,\n  \"fechaLimitePostulacion\": \"2027-01-31\",\n  \"correoContacto\": \"talento.humano@agroindustrialitoral.ec\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId"
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral."
+                }
+              ]
+            },
+            "description": "Actualiza los datos de una oferta laboral existente por su identificador (RF-07). Protegida con Bearer JWT (rol EMPRESA)."
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:07:30Z\",\n  \"status\": 404,\n  \"code\": \"RESOURCE_NOT_FOUND\",\n  \"message\": \"No se encontró la oferta laboral con el identificador especificado.\",\n  \"path\": \"/api/v1/ofertas/OF-2026-999\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Desarrollador Backend Python / Microservicios Semi-Sr.\",\n  \"descripcion\": \"Desarrollo y mantenimiento de microservicios con Python, FastAPI, gRPC, RabbitMQ y PostgreSQL para plataforma logística en Quevedo.\",\n  \"requisitos\": [\n    \"Título de Ingeniería en Software o Sistemas registrado en SENESCYT\",\n    \"Experiencia práctica con Python 3.10+, gRPC y PostgreSQL\",\n    \"Manejo de contenedores Docker\"\n  ],\n  \"carreraObjetivo\": \"Ingeniería en Software\",\n  \"modalidad\": \"HIBRIDO\",\n  \"tipoJornada\": \"TIEMPO_COMPLETO\",\n  \"ubicacion\": \"Quevedo, Los Ríos\",\n  \"salarioMinimo\": 950.0,\n  \"salarioMaximo\": 1350.0,\n  \"moneda\": \"USD\",\n  \"vacantesDisponibles\": 3,\n  \"fechaLimitePostulacion\": \"2027-01-31\",\n  \"correoContacto\": \"talento.humano@agroindustrialitoral.ec\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId"
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral."
+                }
+              ]
+            },
+            "description": "Actualiza los datos de una oferta laboral existente por su identificador (RF-07). Protegida con Bearer JWT (rol EMPRESA)."
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:08:45Z\",\n  \"status\": 500,\n  \"code\": \"INTERNAL_SERVER_ERROR\",\n  \"message\": \"Ocurrió un error interno al procesar la solicitud en el Servicio de Ofertas y Validación.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        }
+      ]
+    },
+    {
+      "name": "5. Registrar revisión administrativa UTEQ (POST /api/v1/ofertas/{ofertaId}/revisiones)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Correlation-ID",
+            "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"decision\": \"APROBADA\",\n  \"motivoRechazo\": null,\n  \"observaciones\": \"RUC empresarial verificado con coordinación de carrera; perfil acorde a Ingeniería en Software.\",\n  \"revisorCorreo\": \"coordinacion.software@uteq.edu.ec\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId/revisiones",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "ofertas",
+            ":ofertaId",
+            "revisiones"
+          ],
+          "variable": [
+            {
+              "key": "ofertaId",
+              "value": "OF-2026-001",
+              "description": "Identificador único de la oferta laboral pendiente."
+            }
+          ]
+        },
+        "description": "Registra el dictamen administrativo UTEQ (APROBADA o RECHAZADA con motivo obligatorio) sobre una oferta laboral pendiente (RF-09, RNF-06). Protegida con Bearer JWT (rol ADMIN)."
+      },
+      "response": [
+        {
+          "name": "201 Created - Revisión administrativa registrada",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APROBADA\",\n  \"motivoRechazo\": null,\n  \"observaciones\": \"RUC empresarial verificado con coordinación de carrera; perfil acorde a Ingeniería en Software.\",\n  \"revisorCorreo\": \"coordinacion.software@uteq.edu.ec\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId/revisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId",
+                "revisiones"
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral pendiente."
+                }
+              ]
+            },
+            "description": "Registra el dictamen administrativo UTEQ (APROBADA o RECHAZADA con motivo obligatorio) sobre una oferta laboral pendiente (RF-09, RNF-06). Protegida con Bearer JWT (rol ADMIN)."
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            },
+            {
+              "key": "Location",
+              "value": "/api/v1/ofertas/OF-2026-001/revisiones/REV-2026-001"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"revisionId\": \"REV-2026-001\",\n  \"ofertaId\": \"OF-2026-001\",\n  \"decision\": \"APROBADA\",\n  \"estadoResultante\": \"APROBADA\",\n  \"motivoRechazo\": null,\n  \"observaciones\": \"RUC empresarial verificado con coordinación de carrera; perfil acorde a Ingeniería en Software.\",\n  \"revisorId\": \"ADM-UTEQ-001\",\n  \"revisorCorreo\": \"coordinacion.software@uteq.edu.ec\",\n  \"fechaRevision\": \"2026-12-01T16:45:00Z\"\n}"
+        },
+        {
+          "name": "400 Bad Request - Rechazo sin motivo obligatorio",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APROBADA\",\n  \"motivoRechazo\": null,\n  \"observaciones\": \"RUC empresarial verificado con coordinación de carrera; perfil acorde a Ingeniería en Software.\",\n  \"revisorCorreo\": \"coordinacion.software@uteq.edu.ec\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId/revisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId",
+                "revisiones"
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral pendiente."
+                }
+              ]
+            },
+            "description": "Registra el dictamen administrativo UTEQ (APROBADA o RECHAZADA con motivo obligatorio) sobre una oferta laboral pendiente (RF-09, RNF-06). Protegida con Bearer JWT (rol ADMIN)."
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:05:12Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"Los parámetros o el cuerpo de la solicitud contienen campos inválidos.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": [\n    {\n      \"field\": \"fechaLimitePostulacion\",\n      \"issue\": \"La fecha límite debe tener formato YYYY-MM-DD y ser futura.\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "401 Unauthorized - Token JWT faltante o inválido",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APROBADA\",\n  \"motivoRechazo\": null,\n  \"observaciones\": \"RUC empresarial verificado con coordinación de carrera; perfil acorde a Ingeniería en Software.\",\n  \"revisorCorreo\": \"coordinacion.software@uteq.edu.ec\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId/revisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId",
+                "revisiones"
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral pendiente."
+                }
+              ]
+            },
+            "description": "Registra el dictamen administrativo UTEQ (APROBADA o RECHAZADA con motivo obligatorio) sobre una oferta laboral pendiente (RF-09, RNF-06). Protegida con Bearer JWT (rol ADMIN)."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:06:00Z\",\n  \"status\": 401,\n  \"code\": \"UNAUTHORIZED_TOKEN\",\n  \"message\": \"Se requiere un token Bearer JWT válido y vigente para acceder a este recurso protegido.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        },
+        {
+          "name": "404 Not Found - Oferta inexistente",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APROBADA\",\n  \"motivoRechazo\": null,\n  \"observaciones\": \"RUC empresarial verificado con coordinación de carrera; perfil acorde a Ingeniería en Software.\",\n  \"revisorCorreo\": \"coordinacion.software@uteq.edu.ec\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId/revisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId",
+                "revisiones"
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral pendiente."
+                }
+              ]
+            },
+            "description": "Registra el dictamen administrativo UTEQ (APROBADA o RECHAZADA con motivo obligatorio) sobre una oferta laboral pendiente (RF-09, RNF-06). Protegida con Bearer JWT (rol ADMIN)."
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:07:30Z\",\n  \"status\": 404,\n  \"code\": \"RESOURCE_NOT_FOUND\",\n  \"message\": \"No se encontró la oferta laboral con el identificador especificado.\",\n  \"path\": \"/api/v1/ofertas/OF-2026-999\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APROBADA\",\n  \"motivoRechazo\": null,\n  \"observaciones\": \"RUC empresarial verificado con coordinación de carrera; perfil acorde a Ingeniería en Software.\",\n  \"revisorCorreo\": \"coordinacion.software@uteq.edu.ec\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId/revisiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId",
+                "revisiones"
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral pendiente."
+                }
+              ]
+            },
+            "description": "Registra el dictamen administrativo UTEQ (APROBADA o RECHAZADA con motivo obligatorio) sobre una oferta laboral pendiente (RF-09, RNF-06). Protegida con Bearer JWT (rol ADMIN)."
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:08:45Z\",\n  \"status\": 500,\n  \"code\": \"INTERNAL_SERVER_ERROR\",\n  \"message\": \"Ocurrió un error interno al procesar la solicitud en el Servicio de Ofertas y Validación.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        }
+      ]
+    },
+    {
+      "name": "6. Cerrar o dar de baja oferta laboral (DELETE /api/v1/ofertas/{ofertaId})",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Correlation-ID",
+            "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId?motivoBaja=PLAZA_CUBIERTA",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "ofertas",
+            ":ofertaId"
+          ],
+          "query": [
+            {
+              "key": "motivoBaja",
+              "value": "PLAZA_CUBIERTA",
+              "description": "Causa del cierre: PLAZA_CUBIERTA, RETIRADA_POR_EMPRESA o BAJA_ADMINISTRATIVA."
+            }
+          ],
+          "variable": [
+            {
+              "key": "ofertaId",
+              "value": "OF-2026-001",
+              "description": "Identificador único de la oferta laboral a cerrar."
+            }
+          ]
+        },
+        "description": "Ejecuta el cierre y baja lógica de una oferta laboral cubierta o retirada, emitiendo el evento oferta.cerrada hacia RabbitMQ (RF-07, RF-09). Protegida con Bearer JWT."
+      },
+      "response": [
+        {
+          "name": "200 OK - Oferta cerrada exitosamente",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId?motivoBaja=PLAZA_CUBIERTA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId"
+              ],
+              "query": [
+                {
+                  "key": "motivoBaja",
+                  "value": "PLAZA_CUBIERTA",
+                  "description": "Causa del cierre: PLAZA_CUBIERTA, RETIRADA_POR_EMPRESA o BAJA_ADMINISTRATIVA."
+                }
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral a cerrar."
+                }
+              ]
+            },
+            "description": "Ejecuta el cierre y baja lógica de una oferta laboral cubierta o retirada, emitiendo el evento oferta.cerrada hacia RabbitMQ (RF-07, RF-09). Protegida con Bearer JWT."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"ofertaId\": \"OF-2026-001\",\n  \"estado\": \"CERRADA\",\n  \"motivoBaja\": \"PLAZA_CUBIERTA\",\n  \"fechaCierre\": \"2026-12-01T18:00:00Z\",\n  \"mensaje\": \"La oferta laboral fue cerrada exitosamente y se publicó el evento oferta.cerrada en RabbitMQ.\"\n}"
+        },
+        {
+          "name": "400 Bad Request - Parámetro motivoBaja inválido",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId?motivoBaja=PLAZA_CUBIERTA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId"
+              ],
+              "query": [
+                {
+                  "key": "motivoBaja",
+                  "value": "PLAZA_CUBIERTA",
+                  "description": "Causa del cierre: PLAZA_CUBIERTA, RETIRADA_POR_EMPRESA o BAJA_ADMINISTRATIVA."
+                }
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral a cerrar."
+                }
+              ]
+            },
+            "description": "Ejecuta el cierre y baja lógica de una oferta laboral cubierta o retirada, emitiendo el evento oferta.cerrada hacia RabbitMQ (RF-07, RF-09). Protegida con Bearer JWT."
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:05:12Z\",\n  \"status\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"Los parámetros o el cuerpo de la solicitud contienen campos inválidos.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": [\n    {\n      \"field\": \"fechaLimitePostulacion\",\n      \"issue\": \"La fecha límite debe tener formato YYYY-MM-DD y ser futura.\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "401 Unauthorized - Token JWT faltante o inválido",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId?motivoBaja=PLAZA_CUBIERTA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId"
+              ],
+              "query": [
+                {
+                  "key": "motivoBaja",
+                  "value": "PLAZA_CUBIERTA",
+                  "description": "Causa del cierre: PLAZA_CUBIERTA, RETIRADA_POR_EMPRESA o BAJA_ADMINISTRATIVA."
+                }
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral a cerrar."
+                }
+              ]
+            },
+            "description": "Ejecuta el cierre y baja lógica de una oferta laboral cubierta o retirada, emitiendo el evento oferta.cerrada hacia RabbitMQ (RF-07, RF-09). Protegida con Bearer JWT."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:06:00Z\",\n  \"status\": 401,\n  \"code\": \"UNAUTHORIZED_TOKEN\",\n  \"message\": \"Se requiere un token Bearer JWT válido y vigente para acceder a este recurso protegido.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        },
+        {
+          "name": "404 Not Found - Oferta inexistente",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId?motivoBaja=PLAZA_CUBIERTA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId"
+              ],
+              "query": [
+                {
+                  "key": "motivoBaja",
+                  "value": "PLAZA_CUBIERTA",
+                  "description": "Causa del cierre: PLAZA_CUBIERTA, RETIRADA_POR_EMPRESA o BAJA_ADMINISTRATIVA."
+                }
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral a cerrar."
+                }
+              ]
+            },
+            "description": "Ejecuta el cierre y baja lógica de una oferta laboral cubierta o retirada, emitiendo el evento oferta.cerrada hacia RabbitMQ (RF-07, RF-09). Protegida con Bearer JWT."
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:07:30Z\",\n  \"status\": 404,\n  \"code\": \"RESOURCE_NOT_FOUND\",\n  \"message\": \"No se encontró la oferta laboral con el identificador especificado.\",\n  \"path\": \"/api/v1/ofertas/OF-2026-999\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-ID",
+                "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ofertas/:ofertaId?motivoBaja=PLAZA_CUBIERTA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ofertas",
+                ":ofertaId"
+              ],
+              "query": [
+                {
+                  "key": "motivoBaja",
+                  "value": "PLAZA_CUBIERTA",
+                  "description": "Causa del cierre: PLAZA_CUBIERTA, RETIRADA_POR_EMPRESA o BAJA_ADMINISTRATIVA."
+                }
+              ],
+              "variable": [
+                {
+                  "key": "ofertaId",
+                  "value": "OF-2026-001",
+                  "description": "Identificador único de la oferta laboral a cerrar."
+                }
+              ]
+            },
+            "description": "Ejecuta el cierre y baja lógica de una oferta laboral cubierta o retirada, emitiendo el evento oferta.cerrada hacia RabbitMQ (RF-07, RF-09). Protegida con Bearer JWT."
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "X-Correlation-ID",
+              "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"timestamp\": \"2026-12-01T18:08:45Z\",\n  \"status\": 500,\n  \"code\": \"INTERNAL_SERVER_ERROR\",\n  \"message\": \"Ocurrió un error interno al procesar la solicitud en el Servicio de Ofertas y Validación.\",\n  \"path\": \"/api/v1/ofertas\",\n  \"correlationId\": \"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\n  \"details\": []\n}"
+        }
+      ]
     }
   ],
   "variable": [
